@@ -1,11 +1,13 @@
 # Milon Patowary
 
-**Backend & platform engineer — B2B SaaS, APIs, and production infrastructure.**
+**Full-stack developer — 10+ years shipping SaaS, web applications and mobile wrappers.**
 Founder of [Zexabit Technology Ltd](https://github.com/zexabit-tech) (United Kingdom).
 
 I build multi-tenant systems that other businesses run their operations on, and I stay with them
 afterwards — releases, monitoring, incident response, and the maintenance that keeps a platform healthy
 after launch.
+
+`Node.js` · `React` · `Next.js` · `MongoDB`
 
 ---
 
@@ -67,8 +69,8 @@ workflows.
 
 ## Engagement
 
-Available for **retained development**, **technical consulting**, and **platform ownership** contracts
-through Zexabit Technology Ltd. Comfortable owning a system end to end, or joining an existing team to
-strengthen a specific layer.
+Available for **retained development**, **technical consulting**, and **platform ownership** contracts —
+directly through Zexabit Technology Ltd, or via **Upwork** for smaller and fixed-scope pieces. Comfortable
+owning a system end to end, or joining an existing team to strengthen a specific layer.
 
 **Contact** — support@zexabit.com · [zexabit.com](https://zexabit.com)
