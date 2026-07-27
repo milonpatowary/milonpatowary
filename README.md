@@ -1,37 +1,74 @@
-# Hi, I'm Milon Patowary 👋
+# Milon Patowary
 
-### Full-Stack Developer
+**Backend & platform engineer — B2B SaaS, APIs, and production infrastructure.**
+Founder of [Zexabit Technology Ltd](https://github.com/zexabit-tech) (United Kingdom).
 
-I build end-to-end web applications — from database schemas through
-REST APIs to production-ready frontends and mobile wrappers. I work
-with clients across the globe via Upwork and have 10+ years
-shipping software.
-
-## What I Do
-
-- **Web applications** — SaaS platforms, dashboards, admin panels
-- **REST APIs & backend services** — scalable Node.js/Express backends
-- **Frontend engineering** — React, Next.js, responsive UI
-- **Mobile apps** — Capacitor / React Native wrappers for web apps
-- **DevOps & deployment** — Nginx, PM2, Linux servers, CI/CD
-
-## Tech Stack
-
-**Languages** — JavaScript · TypeScript · Python
-**Backend** — Node.js · Express · Next.js · REST · GraphQL
-**Frontend** — React · Next.js · Vite · Redux Toolkit · Tailwind CSS
-**Databases** — MongoDB · PostgreSQL · MySQL · Redis
-**Mobile** — Capacitor · React Native · Android (Kotlin native modules)
-**Infra** — Nginx · PM2 · Docker · Linux · Cloudflare
-**Integrations** — Firebase · Stripe · WhatsApp Business API · payment gateways
-
-## Open to Work
-
-Available for full-stack projects, MVP development, platform
-scaling, and long-term engagements.
-
-💼 **[LinkedIn](https://www.linkedin.com/in/milonpatowary/)**
-🚀 **[Upwork](https://www.upwork.com/freelancers/patowarymilon)**
+I build multi-tenant systems that other businesses run their operations on, and I stay with them
+afterwards — releases, monitoring, incident response, and the maintenance that keeps a platform healthy
+after launch.
 
 ---
-*Let's build something great together.*
+
+## What I do for B2B clients
+
+**Multi-tenant SaaS platforms**
+White-label architecture where one codebase serves many client brands: per-tenant domains, branding,
+configuration and data isolation. Getting tenant scope right is the difference between a platform and an
+incident — every query is scoped at the filter, not after the fact.
+
+**High-integrity transactional systems**
+Ledger-backed balance operations that are idempotent, safe to retry, and reconcilable. Atomic guarded
+updates, append-only audit trails, exactly-once processing, and automated reconciliation that catches
+drift instead of waiting for a customer to report it.
+
+**Secure API and third-party integration**
+Signed requests, replay protection, webhook verification, and callback receivers that behave correctly
+under retries and partial failure. Vendor APIs are treated as hostile: validated, bounded, and never
+trusted to be available.
+
+**Production infrastructure and reliability**
+Deployment, reverse proxying, process management, caching, scheduled jobs, and off-site restore-tested
+backups. Systems designed so that losing any single machine is an inconvenience, not an outage.
+
+**Security and access control**
+Role-based and hierarchical permission models, least-privilege credentials, secret hygiene, tenant
+isolation, and closing the whole class of access bugs rather than the one that was reported.
+
+**Data platforms and automation**
+Reporting pipelines, AI-assisted analysis, and automation that removes manual steps from operational
+workflows.
+
+---
+
+## Technical depth
+
+**Backend** · Node.js · Express · REST APIs · WebSockets · background workers · cron and scheduled jobs
+**Data** · MongoDB (aggregation pipelines, indexing, schema design at scale) · Redis · SQL
+**Frontend** · React · Next.js · Vite · TypeScript · Tailwind · responsive and mobile-first UI
+**Mobile** · React Native · Capacitor · Android release builds and store delivery
+**Infrastructure** · Linux · Nginx · PM2 · Cloudflare (DNS, Workers, R2, Access, Tunnels) · AWS · CI/CD
+**Practice** · system design · code review · performance profiling · incident response · technical writing
+
+---
+
+## How I work
+
+- **Correctness before cleverness.** State-changing code is verifiable, idempotent and safe to retry.
+  I would rather ship a boring design that cannot silently corrupt data than a clever one that can.
+- **Verify, don't assume.** Claims about a system get checked against the system. A fix is not finished
+  until there is evidence it works, and evidence it did not break something adjacent.
+- **Fix the class, not the instance.** When a bug is found, I look for its siblings — the same mistake
+  usually exists in three other places.
+- **Recoverable by design.** Off-site, restore-tested backups. An untested backup is not a backup.
+- **Documented decisions.** The reasoning lives next to the code, so whoever inherits it gets context
+  instead of archaeology.
+
+---
+
+## Engagement
+
+Available for **retained development**, **technical consulting**, and **platform ownership** contracts
+through Zexabit Technology Ltd. Comfortable owning a system end to end, or joining an existing team to
+strengthen a specific layer.
+
+**Contact** — support@zexabit.com · [zexabit.com](https://zexabit.com)
