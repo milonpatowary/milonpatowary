@@ -4,7 +4,7 @@ const fs = require('node:fs')
 const path = require('node:path')
 
 const { createEngine, defaultEngine } = require('./engine')
-const { loadRecipes } = require('./recipes')
+const { loadRecipes, satisfiesVersion } = require('./recipes')
 const { pretty } = require('./run')
 
 const ROOT = path.join(__dirname, '..')
@@ -42,6 +42,17 @@ async function generate ({ check = false } = {}) {
 
       if (recipe.requiresEngine && recipe.requiresEngine !== engine.name) {
         sampleError = `This recipe needs ENGINE=${recipe.requiresEngine}; no sample output was generated.`
+      } else if (
+        engine.name === 'mongo' &&
+        !satisfiesVersion(engine.serverVersion, recipe.minServerVersion)
+      ) {
+        // Without this branch the pipeline runs anyway, fails on an operator
+        // the server does not have, and the generator records "the pipeline
+        // failed" in the published documentation — turning an unsupported
+        // server into what reads like a broken recipe.
+        sampleError =
+          `This recipe needs MongoDB ${recipe.minServerVersion}+; ` +
+          `these docs were generated against ${engine.serverVersion}, so no sample output is shown.`
       } else {
         try {
           await engine.ensureIndexes(recipe.indexes || [])
