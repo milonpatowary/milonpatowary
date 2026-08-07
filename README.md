@@ -67,6 +67,20 @@ workflows.
 
 ---
 
+## Open source
+
+**[express-idempotency](https://github.com/milonpatowary/express-idempotency)** — Stripe-style
+idempotency keys for Express, so a retried request cannot charge a customer twice. Handles the case
+most implementations miss: two copies of a request arriving at the same moment rather than one after
+the other. Redis, MongoDB and in-memory stores; zero runtime dependencies.
+
+**[mongodb-aggregation-cookbook](https://github.com/milonpatowary/mongodb-aggregation-cookbook)** —
+Sixteen aggregation pipelines you can actually run, each with the index that makes it fast and the
+version you probably wrote first. Every recipe is covered by a test that recomputes the answer
+independently, so a broken pipeline fails CI instead of quietly reporting a wrong number.
+
+---
+
 ## Engagement
 
 Available for **retained development**, **technical consulting**, and **platform ownership** contracts —
