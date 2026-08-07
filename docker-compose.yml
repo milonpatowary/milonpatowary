@@ -1,0 +1,19 @@
+# Starts the MongoDB used by `npm run test:mongo` and by ENGINE=mongo.
+#
+#   docker compose up -d
+#   export MONGO_URL=mongodb://127.0.0.1:27017
+#
+# Data lives in an anonymous volume and is thrown away with the container. The
+# cookbook rebuilds its collections from the seed on every connection, so there
+# is nothing here worth persisting.
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    command: ["--quiet", "--logpath", "/dev/null"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.runCommand({ping:1}).ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 12

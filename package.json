@@ -1,0 +1,23 @@
+{
+  "name": "mongodb-aggregation-cookbook",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runnable MongoDB aggregation recipes, each with the index that makes it fast and the anti-pattern it replaces.",
+  "main": "src/run.js",
+  "scripts": {
+    "start": "node src/run.js",
+    "test": "node --test \"test/*.test.js\"",
+    "test:mongo": "node -e \"if(!process.env.MONGO_URL)process.env.MONGO_URL='mongodb://127.0.0.1:27017'\" && ENGINE=mongo node --test \"test/*.test.js\"",
+    "docs": "node src/docs.js",
+    "docs:check": "node src/docs.js --check"
+  },
+  "keywords": ["mongodb", "aggregation", "aggregation-pipeline", "cookbook", "recipes", "nosql", "database", "tutorial", "performance", "indexes"],
+  "author": "Milon Patowary <support@zexabit.com> (https://zexabit.com)",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/milonpatowary/mongodb-aggregation-cookbook.git" },
+  "homepage": "https://github.com/milonpatowary/mongodb-aggregation-cookbook#readme",
+  "funding": { "type": "github", "url": "https://github.com/sponsors/milonpatowary" },
+  "engines": { "node": ">=18" },
+  "dependencies": { "mingo": "^7.2.3" },
+  "optionalDependencies": { "mongodb": "^6.10.0" }
+}
