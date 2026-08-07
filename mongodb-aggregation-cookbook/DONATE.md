@@ -57,7 +57,7 @@ pointing here while accepting the credit is the sort of thing that erodes trust 
 - Tell me what broke in production. Failure reports from real systems are how the awkward cases in
   the README got written.
 - Improve the docs. If something took you two attempts to understand, that is a docs bug.
-- Star the repo, or mention it where someone is about to write this middleware themselves.
+- Star the repo, or mention it where someone is about to reach for a pivot table.
 
 ## Commercial work
 
