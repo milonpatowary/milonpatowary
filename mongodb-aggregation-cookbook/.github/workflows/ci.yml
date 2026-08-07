@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  mingo:
+    name: recipes on mingo (node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ['18', '20', '22', '24']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm install
+      - run: npm test
+
+  mongo:
+    name: recipes on real MongoDB ${{ matrix.mongo }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 6.0 is here to prove the minServerVersion guards work: recipes needing
+        # 7.0 operators must skip rather than fail.
+        mongo: ['6.0', '7.0', '8.0']
+    services:
+      mongo:
+        image: mongo:${{ matrix.mongo }}
+        ports: ['27017:27017']
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1}).ok'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      - run: npm test
+        env:
+          MONGO_URL: mongodb://127.0.0.1:27017
+          ENGINE: mongo
+
+  docs:
+    name: generated docs are current
+    runs-on: ubuntu-latest
+    services:
+      mongo:
+        image: mongo:7.0
+        ports: ['27017:27017']
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1}).ok'"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install
+      # Docs carry live sample output, so they are checked against a real
+      # server — regenerating them with mingo would bake in the divergences
+      # documented in the README.
+      - run: npm run docs:check
+        env:
+          MONGO_URL: mongodb://127.0.0.1:27017
+          ENGINE: mongo
