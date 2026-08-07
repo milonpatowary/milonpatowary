@@ -23,9 +23,33 @@ const MAX_SAMPLE_ROWS = 4
  * prose, because the reader has no way to tell which half is lying. Generating
  * the docs and having CI fail when they are stale removes the possibility.
  */
-async function generate ({ check = false } = {}) {
+async function generate ({ check = false, allowMingo = false } = {}) {
   const recipes = loadRecipes()
   const engine = await createEngine()
+
+  // Refuse to write publishable output from mingo.
+  //
+  // The sample output in docs/ is the one place mingo's known divergences
+  // become claims a reader will believe: recipe 09's p50 is 24ms under mingo
+  // and ~58ms in reality. Generating with the wrong engine used to succeed
+  // quietly, produce output identical to what was already committed, and leave
+  // `git commit` with nothing to record — a failure with no error, no diff and
+  // no way to notice short of reading the published page.
+  //
+  // Making it a hard stop turns that into one obvious line.
+  if (engine.name !== 'mongo' && !allowMingo) {
+    await engine.close()
+    throw new Error(
+      `Refusing to generate docs with the "${engine.name}" engine.\n\n` +
+        'Published sample output must come from a real server — mingo is wrong for\n' +
+        'recipes 02 and 09, and those errors would be baked into the docs.\n\n' +
+        '  docker compose up -d\n' +
+        '  export MONGO_URL=mongodb://127.0.0.1:27017 ENGINE=mongo\n' +
+        '  npm run docs\n\n' +
+        'Pass --allow-mingo to override (for local previewing only — never commit the result).'
+    )
+  }
+
   const stamp = engine.name === 'mongo'
     ? `real MongoDB ${engine.serverVersion}`
     : 'mingo (no server available — see the note on engines in the README)'
@@ -248,7 +272,8 @@ function replaceBetween (content, startMarker, endMarker, replacement) {
 
 async function main () {
   const check = process.argv.includes('--check')
-  const result = await generate({ check })
+  const allowMingo = process.argv.includes('--allow-mingo')
+  const result = await generate({ check, allowMingo })
 
   if (check) {
     if (result.stale.length) {
